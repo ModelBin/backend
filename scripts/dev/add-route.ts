@@ -9,7 +9,7 @@ const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
 const PROJECT_ROOT = path.join(SCRIPT_DIR, '..', '..')
 const SRC_PATH = path.join(PROJECT_ROOT, 'src')
 const ROUTES_PATH = path.join(SRC_PATH, 'routes')
-const INDEX_PATH = path.join(PROJECT_ROOT, 'src', 'index.ts')
+const ROUTES_INDEX_PATH = path.join(ROUTES_PATH, 'all.ts')
 
 console.log(chalk.blue('This script will create a new route.'))
 
@@ -129,12 +129,28 @@ fastify.${answers.method.toLowerCase()}('${routeUrl}', async (request) => {
 
     await fs.writeFile(routeFilePath, routeSource, 'utf-8')
 
-    const indexImportPath = toImportPath(INDEX_PATH, routeFilePath).replace(/\.ts$/, '')
-    const indexFile = await fs.readFile(INDEX_PATH, 'utf-8')
-    const updatedIndexFile = insertImport(indexFile, `import './${indexImportPath.replace(/^\.\//, '')}'`)
+    const routeImportPath = toImportPath(ROUTES_INDEX_PATH, routeFilePath).replace(/\.ts$/, '')
+    let routesIndexFile: string
 
-    if (updatedIndexFile !== indexFile) {
-        await fs.writeFile(INDEX_PATH, updatedIndexFile, 'utf-8')
+    try {
+        routesIndexFile = await fs.readFile(ROUTES_INDEX_PATH, 'utf-8')
+    } catch (err) {
+        if (
+            typeof err === 'object' &&
+            err !== null &&
+            'code' in err &&
+            err.code === 'ENOENT'
+        ) {
+            routesIndexFile = ''
+        } else {
+            throw err
+        }
+    }
+
+    const updatedRoutesIndexFile = insertImport(routesIndexFile, `import '${routeImportPath}'`)
+
+    if (updatedRoutesIndexFile !== routesIndexFile) {
+        await fs.writeFile(ROUTES_INDEX_PATH, updatedRoutesIndexFile, 'utf-8')
     }
 }
 

@@ -1,1 +1,4 @@
 is_dev: true
+execution:
+  disable_db: false
+  server_disable_listening: false

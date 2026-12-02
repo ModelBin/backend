@@ -7,7 +7,8 @@
     "run": "bun run src/index.ts",
     "prettier": "bunx prettier src/ --write",
     "ci:ts-check": "bun x tsc --noEmit",
-    "dev:add-route": "bun run scripts/dev/add-route.ts && bun run prettier"
+    "dev:add-route": "bun run scripts/dev/add-route.ts && bun run prettier",
+    "db:gen": "bunx drizzle-kit generate"
   },
   "devDependencies": {
     "@types/bun": "latest",
@@ -20,6 +21,8 @@
     "@fastify/cors": "^11.4.3",
     "@fastify/rate-limit": "^11.3.0",
     "chalk": "^6.0.1",
+    "drizzle-kit": "^0.31.11",
+    "drizzle-orm": "^0.45.4",
     "fastify": "^5.12.8",
     "fs-extra": "^11.4.1",
     "inquirer": "^14.3.1",

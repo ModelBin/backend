@@ -1,4 +1,6 @@
-
+# This is the config file for the ModelBin backend
+server:
+  port: 3000        # Available options: PostgreSQL, Custom
 
 # All options regarding the PostgreSQL database (must be compliant with the db setup)
 database:
@@ -6,4 +8,4 @@ database:
   password: modelbin
   db: modelbin
   port: 5432
-  host: localhost
+  host: 192.168.188.60
