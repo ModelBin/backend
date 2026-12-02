@@ -112,11 +112,17 @@ async function main(): Promise<void> {
     }
 
     const fastifyImportPath = toImportPath(routeFilePath, path.join(SRC_PATH, 'fastify'))
+    const loggerImportPath = toImportPath(routeFilePath, path.join(SRC_PATH, 'logger'))
     const routeSource = `import fastify from '${fastifyImportPath}'
+import logger from '${loggerImportPath}'
 
-fastify.${answers.method.toLowerCase()}('${routeUrl}', async () => {
-    return {
-        success: true
+fastify.${answers.method.toLowerCase()}('${routeUrl}', async (request) => {
+    try {
+        return {
+            success: true
+        }
+    } finally {
+        logger.info({ method: request.method, url: request.url }, 'Route called')
     }
 })
 `

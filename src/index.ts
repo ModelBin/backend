@@ -1,7 +1,9 @@
+import logger from "./logger"; //! Should be on top to ensure ./logs dir
 import fastify from "./fastify";
 import "./routes/api/getPing";
+import "./routes/api/getPing";
 
-console.log("Starting ModelBin");
+logger.info("Starting ModelBin");
 
 fastify.listen({ port: 3000, host: "0.0.0.0" }, function (err, address) {
     if (err) {
@@ -10,5 +12,5 @@ fastify.listen({ port: 3000, host: "0.0.0.0" }, function (err, address) {
     }
     fastify.log.info(`server listening on ${address}`);
 
-    console.log(`Server is now listening for HTTP requests`);
+    logger.info(`Server is now listening for HTTP requests`);
 });

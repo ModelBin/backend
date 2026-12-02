@@ -1,0 +1,9 @@
+
+
+# All options regarding the PostgreSQL database (must be compliant with the db setup)
+database:
+  user: modelbin
+  password: modelbin
+  db: modelbin
+  port: 5432
+  host: localhost

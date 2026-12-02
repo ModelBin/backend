@@ -7,19 +7,21 @@ import fastifyCors from "@fastify/cors";
 import meta_raw from "../meta.yml";
 import MetaZ from "./types/meta.yml.ts";
 
-console.log("Starting Fastify init");
+import logger from "./logger.ts";
+
+logger.info("Starting Fastify init");
 
 const meta = MetaZ.parse(meta_raw);
 
 if (meta.is_dev) {
-    console.log("Setting up CORS rules for dev");
+    logger.info("Setting up CORS rules for dev");
 }
 
 const fastify = Fastify({
     logger: {
         file: path.join(process.cwd(), "logs", "modelbin-server.log"),
     },
-  requestTimeout: 5 * 60 * 1000, // 5 minutes für längere yt-dlp operations
+    requestTimeout: 5 * 60 * 1000, // 5 minutes für längere yt-dlp operations
 });
 
 await fastify.register(RateLimiter, {
@@ -47,7 +49,7 @@ if (meta.is_dev) {
 
 // Globaler Error Handler für unbehandelte Fehler
 fastify.setErrorHandler((error, request, reply) => {
-    console.error("Unhandled error:", error);
+    logger.error({ err: error }, "Unhandled error");
 
     // Bereits vom Route-Handler behandelte Fehler skip
     if (reply.statusCode < 400) {
