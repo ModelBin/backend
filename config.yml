@@ -1,6 +1,7 @@
 # This is the config file for the ModelBin backend
 server:
-  port: 3000        # Available options: PostgreSQL, Custom
+  port: 3000
+  secure_cookies: false   # true only if ModelBin is served via HTTPS, otherwise the browser drops the session cookie
 
 # All options regarding the PostgreSQL database (must be compliant with the db setup)
 database:

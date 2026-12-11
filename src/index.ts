@@ -1,6 +1,7 @@
 import logger from "./logger"; //! Should be on top to ensure ./logs dir
 import fastify from "./fastify";
 import { migrateDB } from "./db";
+import { sessionCleanupExpired } from "./routes/functions/session/sessionDestroy";
 
 import meta from "../meta.yml";
 import config from "./config";
@@ -12,6 +13,15 @@ if (meta.execution.disable_db) {
   logger.info("Detected CI run, skipping database migrations");
 } else {
   await migrateDB();
+}
+
+// Remove expired sessions on startup and then hourly
+if (!meta.execution.disable_db) {
+  await sessionCleanupExpired();
+  setInterval(
+    () => sessionCleanupExpired().catch((err) => logger.error(err)),
+    60 * 60 * 1000,
+  );
 }
 
 //Register routes

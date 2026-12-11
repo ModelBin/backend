@@ -3,6 +3,7 @@ import path from "path";
 
 import RateLimiter from "@fastify/rate-limit";
 import fastifyCors from "@fastify/cors";
+import fastifyCookie from "@fastify/cookie";
 
 import meta_raw from "../meta.yml";
 import MetaZ from "./types/meta.yml.ts";
@@ -30,10 +31,17 @@ await fastify.register(RateLimiter, {
   timeWindow: 1000 * 60, // 1 minute
 });
 
-// Set up CORS in dev mode
+// Cookies (session handling)
+await fastify.register(fastifyCookie);
+
+// Set up CORS in dev mode.
+// Cookies only work with credentials: true, and then origin must NOT be "*".
+// `true` reflects the origin of the request (e.g. the Vite dev server).
+// In production the frontend should be served from the same origin (reverse proxy), no CORS needed.
 if (meta.is_dev) {
   await fastify.register(fastifyCors, {
-    origin: "*",
+    origin: true,
+    credentials: true,
     methods: [
       "GET",
       "POST",
