@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: .
+    image: modelbin-backend
+    container_name: modelbin-backend
+    restart: unless-stopped
+    init: true # sauberes Signal-Handling (docker stop) für den Bun-Prozess
+    ports:
+      - "3000:3000"
+    volumes:
+      # config.yml muss auf dem Host existieren, sonst legt Docker an der Stelle einen Ordner an
+      - ./config.yml:/app/config.yml:ro
+      - modelbin-logs:/app/logs
+
+volumes:
+  modelbin-logs:

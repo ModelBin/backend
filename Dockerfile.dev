@@ -1,0 +1,13 @@
+# Dev-Image: nur die Werkzeuge, der Code kommt per Bind-Mount (siehe compose.dev.yaml)
+ARG BUN_VERSION=1
+FROM oven/bun:${BUN_VERSION}
+
+# git für die Versionsverwaltung im Container, psql zum Debuggen der Datenbank
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git openssh-client postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+# node_modules und logs gehören dem unprivilegierten User "bun" (das Volume übernimmt diese Rechte)
+RUN mkdir -p /app/node_modules /app/logs && chown -R bun:bun /app
+USER bun

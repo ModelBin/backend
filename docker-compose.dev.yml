@@ -1,0 +1,22 @@
+services:
+  backend-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        BUN_VERSION: ${BUN_VERSION:-1}
+    container_name: modelbin-backend-dev
+    init: true
+    working_dir: /app
+    # Dependencies abgleichen (bei unverändertem bun.lock dauert das Sekunden) und mit Auto-Restart starten
+    command: sh -c "bun install && bun --watch src/index.ts"
+    ports:
+      - "3000:3000"
+    volumes:
+      # Gesamtes Projekt (inkl. config.yml und meta.yml mit is_dev: true) wird eingebunden
+      - .:/app
+      # Eigenes node_modules im Container, damit die Dateien vom Host (Windows) nicht stören
+      - node_modules:/app/node_modules
+
+volumes:
+  node_modules:
